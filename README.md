@@ -1,6 +1,10 @@
 # الطيف — Taif Note
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+صفحة هبوط عربية متجاوبة لعلامة الطيف، تعرض NoteBox والدفاتر والمنتجات الورقية باستخدام التصاميم الأصلية الواردة في ملف المصدر. الموقع واجهة عرض واستفسار، بلا أسعار أو مخزون أو دفع إلكتروني.
+
+الواجهة الثابتة تعمل عبر `pnpm dev:static` وتُبنى عبر `pnpm build:static` إلى `dist/public`. صور المنتجات الأربعة في `client/public/images/`، ومحتوى الصفحة في `client/src/pages/Home.tsx`.
+
+روابط WhatsApp مهيأة برسائل استفسار مسبقة، لكنها تفتح مشاركة WhatsApp العامة لعدم توفر رقم العلامة؛ حدّثها بالرقم الرسمي عند استلامه.
 
 - `pnpm dev`: development server; honors `PORT` (default 3000).
 - `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
