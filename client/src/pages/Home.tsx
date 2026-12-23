@@ -4,6 +4,7 @@ import {
   ArrowUpLeft,
   ChevronDown,
   Menu,
+  Medal,
   NotebookPen,
   PackageCheck,
   PenLine,
@@ -11,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 
-type Category = "الكل" | "NoteBox" | "دفاتر" | "ورقيات";
+type Category = "الكل" | "Notebooks" | "Medallions";
 
 type Product = {
   number: string;
@@ -26,38 +27,38 @@ const products: Product[] = [
   {
     number: "01",
     title: "NoteBox",
-    category: "NoteBox",
+    category: "Notebooks",
     image: "/images/product-01.svg",
-    description: "مساحة واحدة تجمع أفكارك وتفاصيل يومك.",
-    tint: "mint",
-  },
-  {
-    number: "02",
-    title: "دفتر يومي",
-    category: "دفاتر",
-    image: "/images/product-02.svg",
-    description: "رفيق هادئ للتأمل، التدوين، والبدايات الجديدة.",
+    description: "مساحتك الخاصة للتدوين بحرية، من أول فكرة إلى آخر سطر.",
     tint: "sand",
   },
   {
+    number: "02",
+    title: "إنجازاتي",
+    category: "Notebooks",
+    image: "/images/product-02.svg",
+    description: "صفحة للاحتفاء بما أنجزتِه وتسجيل ما تريدين تحقيقه.",
+    tint: "paper",
+  },
+  {
     number: "03",
-    title: "دفتر ملاحظات",
-    category: "دفاتر",
+    title: "أفكاري",
+    category: "Notebooks",
     image: "/images/product-03.svg",
-    description: "كل فكرة لها مكانها؛ اتركيها تبدأ على الورق.",
+    description: "مساحة لتفريغ الأفكار والتأمل والكتابة دون تقييد.",
     tint: "rose",
   },
   {
     number: "04",
-    title: "تفاصيل ورقية",
-    category: "ورقيات",
+    title: "توصيات طيف",
+    category: "Notebooks",
     image: "/images/product-04.svg",
-    description: "لمسات صغيرة تجعل لحظاتك أقرب إليك.",
+    description: "ترشيحات مرئية تساعد على ترتيب يومك والإلهام.",
     tint: "clay",
   },
 ];
 
-const categories: Category[] = ["الكل", "NoteBox", "دفاتر", "ورقيات"];
+const categories: Category[] = ["الكل", "Notebooks", "Medallions"];
 
 function whatsappLink(message: string) {
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
@@ -65,17 +66,11 @@ function whatsappLink(message: string) {
 
 function BrandMark({ light = false }: { light?: boolean }) {
   return (
-    <a className={`brand${light ? " brand-light" : ""}`} href="#top" aria-label="الطيف — الصفحة الرئيسية">
-      <span className="brand-symbol" aria-hidden="true">
-        <svg viewBox="0 0 42 42" fill="none">
-          <path d="M7 29.5C7 22.6 12.6 17 19.5 17h3C29.4 17 35 22.6 35 29.5v1H7v-1Z" />
-          <path d="M13 16.5c0-4.4 3.6-8 8-8s8 3.6 8 8" />
-          <path d="M21 5v3M7.8 13.2l2.1 2.1M34.2 13.2l-2.1 2.1" />
-        </svg>
-      </span>
+    <a className={`brand${light ? " brand-light" : ""}`} href="#top" aria-label="طيف — الصفحة الرئيسية">
+      <img className="brand-logo" src="/images/taif-logo.png" alt="شعار طيف الأصلي" />
       <span className="brand-copy">
-        <strong>الطيف</strong>
-        <span>TAIF STUDIO</span>
+        <strong>دفاتر وميداليات</strong>
+        <span>NOTEBOOKS & MEDALLIONS</span>
       </span>
     </a>
   );
@@ -95,7 +90,7 @@ export default function Home() {
   const shownProducts = products.filter(
     (product) => activeCategory === "الكل" || product.category === activeCategory,
   );
-  const generalOrder = whatsappLink("مرحباً، أرغب في الاستفسار عن منتجات الطيف.");
+  const generalOrder = whatsappLink("مرحباً، أرغب في الاستفسار عن منتجات طيف.");
 
   return (
     <div className="site-shell" id="top" dir="rtl">
@@ -111,7 +106,7 @@ export default function Home() {
           <BrandMark />
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="التنقل الرئيسي">
             <a href="#collection" onClick={() => setMenuOpen(false)}>المجموعة</a>
-            <a href="#story" onClick={() => setMenuOpen(false)}>حكاية الطيف</a>
+            <a href="#story" onClick={() => setMenuOpen(false)}>حكاية طيف</a>
             <a href="#details" onClick={() => setMenuOpen(false)}>تفاصيلنا</a>
           </nav>
           <a className="header-cta" href={generalOrder} target="_blank" rel="noreferrer">
@@ -135,12 +130,12 @@ export default function Home() {
             <div className="eyebrow"><span className="eyebrow-line" /> ورق يحمل شيئًا منك</div>
             <h1 id="hero-title">أفكارك تستحقّ<br /><em>مساحتها.</em></h1>
             <p className="hero-intro">
-              في الطيف نصنع دفاتر وNoteBox لتكون أقرب إلى يومك؛ مساحة صغيرة لأفكار كبيرة،
+              في طيف نصنع دفاتر وNoteBox لتكون أقرب إلى يومك؛ مساحة صغيرة لأفكار كبيرة،
               وتفاصيل تستحق أن تُكتب.
             </p>
             <div className="hero-actions">
               <a className="button button-dark" href="#collection">تصفّحي المجموعة <ArrowLeft size={17} /></a>
-              <a className="text-link" href="#story">تعرّفي على الطيف <ArrowUpLeft size={16} /></a>
+              <a className="text-link" href="#story">تعرّفي على طيف <ArrowUpLeft size={16} /></a>
             </div>
             <div className="hero-note">
               <span className="note-star"><Sparkles size={17} /></span>
@@ -148,13 +143,13 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="hero-art" aria-label="تصميم من مجموعة الطيف الورقية">
+          <div className="hero-art" aria-label="تصميم من مجموعة طيف الورقية">
             <span className="art-orbit orbit-one" />
             <span className="art-orbit orbit-two" />
             <span className="art-sun" />
-            <div className="hero-art-label"><span>مجموعة الطيف</span><span>01 / 04</span></div>
+            <div className="hero-art-label"><span>مجموعة طيف</span><span>01 / 04</span></div>
             <div className="hero-product-shadow" />
-            <img className="hero-product" src="/images/product-01.svg" alt="تصميم NoteBox من الطيف" fetchPriority="high" />
+            <img className="hero-product" src="/images/product-01.svg" alt="تصميم NoteBox من طيف" fetchPriority="high" />
             <div className="art-sticker"><span>لحظتك<br />على ورق</span><span className="sticker-spark">✳</span></div>
             <div className="art-caption"><span className="caption-dot" /> دفاتر من وحي يومك</div>
           </div>
@@ -187,33 +182,47 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="product-grid" aria-live="polite">
-            {shownProducts.map((product) => (
-              <article className={`product-card tint-${product.tint}`} key={product.number}>
-                <a
-                  className="product-image-wrap"
-                  href={whatsappLink(`مرحباً، أرغب في الاستفسار عن ${product.title} من مجموعة الطيف.`)}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`استفسري عن ${product.title} عبر واتساب`}
-                >
-                  <span className="product-index">{product.number}</span>
-                  <img src={product.image} alt={`تصميم ${product.title} من مجموعة الطيف`} loading="lazy" />
-                  <span className="product-arrow"><ArrowUpLeft size={18} /></span>
-                </a>
-                <div className="product-meta"><span>{product.category}</span><span>الطيف — 2026</span></div>
-                <h3>{product.title}</h3>
-                <p>{product.description}</p>
-              </article>
-            ))}
-          </div>
+          {shownProducts.length > 0 ? (
+            <div className="product-grid" aria-live="polite">
+              {shownProducts.map((product) => (
+                <article className={`product-card tint-${product.tint}`} key={product.number}>
+                  <a
+                    className="product-image-wrap"
+                    href={whatsappLink(`مرحباً، أرغب في الاستفسار عن ${product.title} من مجموعة طيف.`)}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`استفسري عن ${product.title} عبر واتساب`}
+                  >
+                    <span className="product-index">{product.number}</span>
+                    <img src={product.image} alt={`تصميم ${product.title} من مجموعة طيف`} loading="lazy" />
+                    <span className="product-arrow"><ArrowUpLeft size={18} /></span>
+                  </a>
+                  <div className="product-meta"><span>{product.category}</span><span>طيف — 2026</span></div>
+                  <h3>{product.title}</h3>
+                  <p>{product.description}</p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="empty-category" aria-live="polite">
+              <div className="medallion-placeholder" aria-hidden="true"><Medal size={32} strokeWidth={1.2} /></div>
+              <div className="empty-copy">
+                <span className="empty-kicker">MEDALLIONS · قريبًا</span>
+                <h3>مساحة جديدة قيد التحضير</h3>
+                <p>ستجدين هنا الميداليات وتصاميمها الأولى. تواصلي معنا للاستفسار عن الفئة.</p>
+              </div>
+              <a className="empty-link" href={whatsappLink("مرحباً، أود معرفة المزيد عن Medallions من طيف.")} target="_blank" rel="noreferrer">
+                استفسري عن Medallions <ArrowUpLeft size={16} />
+              </a>
+            </div>
+          )}
           <div className="collection-footnote"><span>✳</span> الأسعار والتفاصيل متاحة عند الاستفسار عن القطعة.</div>
         </section>
 
         <section className="story" id="story" aria-labelledby="story-title">
           <div className="story-inner section-wrap">
             <div className="story-copy">
-              <div className="eyebrow eyebrow-light"><span className="eyebrow-line" /> الفكرة وراء الطيف</div>
+              <div className="eyebrow eyebrow-light"><span className="eyebrow-line" /> الفكرة وراء طيف</div>
               <h2 id="story-title">بعض الأفكار<br />لا يكفيها <em>داخلنا.</em></h2>
               <p>نؤمن أن الكتابة تمنح أفكارنا شكلًا، وتمنح أيامنا لحظات من الهدوء. لهذا نصنع مساحات ورقية ترافقك — من أول خاطر إلى آخر سطر.</p>
               <a className="story-link" href="#details">تفاصيل أكثر عنّا <ArrowLeft size={17} /></a>
@@ -226,7 +235,7 @@ export default function Home() {
               <span className="story-flower">✳</span>
             </div>
           </div>
-          <div className="story-bottom section-wrap"><span>01 — 03</span><span>اصنعي وقتًا لنفسك</span><span>الطيف، ٢٠٢٦</span></div>
+          <div className="story-bottom section-wrap"><span>01 — 03</span><span>اصنعي وقتًا لنفسك</span><span>طيف، ٢٠٢٦</span></div>
         </section>
 
         <section className="details section-wrap" id="details" aria-labelledby="details-title">
@@ -276,7 +285,7 @@ export default function Home() {
           </div>
           <div className="footer-links">
             <a href="#collection">المجموعة</a>
-            <a href="#story">حكاية الطيف</a>
+            <a href="#story">حكاية طيف</a>
             <a href="#details">كيف نعمل</a>
           </div>
           <a className="footer-contact" href={generalOrder} target="_blank" rel="noreferrer">
@@ -284,7 +293,7 @@ export default function Home() {
           </a>
         </div>
         <div className="footer-bottom section-wrap">
-          <span>© 2026 الطيف — جميع الحقوق محفوظة</span>
+          <span>© 2026 طيف — جميع الحقوق محفوظة</span>
           <span className="footer-note">صُنعت لتكون قريبة منك <span>✳</span></span>
           <a href="#top">إلى الأعلى ↑</a>
         </div>
