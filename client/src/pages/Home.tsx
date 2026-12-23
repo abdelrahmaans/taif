@@ -67,10 +67,9 @@ function whatsappLink(message: string) {
 function BrandMark({ light = false }: { light?: boolean }) {
   return (
     <a className={`brand${light ? " brand-light" : ""}`} href="#top" aria-label="طيف — الصفحة الرئيسية">
-      <img className="brand-logo" src="/images/taif-logo.png" alt="شعار طيف الأصلي" />
+      <img className="brand-logo" src="/images/taif-mark.png" alt="الرمز النباتي لطيف" />
       <span className="brand-copy">
-        <strong>دفاتر وميداليات</strong>
-        <span>NOTEBOOKS & MEDALLIONS</span>
+        <strong>طيف</strong>
       </span>
     </a>
   );
